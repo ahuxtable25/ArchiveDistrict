@@ -3,6 +3,13 @@
 //
 // Set ANTHROPIC_API_KEY in your Vercel project environment variables.
 
+// The model is chosen here, not by the app, so a retired model can be
+// replaced by changing this one line. Older copies of the app that still ask
+// for claude-sonnet-4-5 (retired 30 Nov 2026) are covered too.
+// Thinking is off so the whole of max_tokens goes on the listing text.
+const MODEL = 'claude-haiku-5-5';
+const THINKING = { type: 'disabled' };
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -21,7 +28,7 @@ export default async function handler(req, res) {
         'x-api-key':            apiKey,
         'anthropic-version':    '2023-06-01',
       },
-      body: JSON.stringify(req.body),
+      body: JSON.stringify({ ...req.body, model: MODEL, thinking: THINKING }),
     });
 
     const data = await response.json();
